@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direct and Inverse Variation - Practice Test</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root{
+      --ink:#172033;
+      --muted:#5e6b7a;
+      --line:#b9c8d8;
+      --blue:#1f5f99;
+      --blue-dark:#163f66;
+      --blue-soft:#eef6ff;
+      --gold:#d6a92f;
+      --paper:#fffdf8;
+      --white:#ffffff;
+      --shadow:0 18px 45px rgba(31, 73, 112, .14);
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      background:linear-gradient(135deg, #eaf3ff 0%, #f7fbff 45%, #fff8e9 100%);
+    }
+
+    .page{
+      width:min(1120px, 96vw);
+      margin:28px auto;
+      background:var(--paper);
+      min-height:calc(100vh - 56px);
+      border:1px solid rgba(31,95,153,.24);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .top-strip{
+      height:12px;
+      background:linear-gradient(90deg, var(--blue-dark), var(--blue), var(--gold));
+    }
+
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    .cover{
+      min-height:calc(100vh - 68px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:48px 54px;
+    }
+
+    .test-label{
+      display:inline-block;
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.16em;
+      color:var(--blue-dark);
+      text-transform:uppercase;
+      border:1px solid var(--line);
+      background:#fff;
+      padding:9px 16px;
+      border-radius:999px;
+      margin-bottom:18px;
+    }
+
+    h1{
+      font-size:clamp(36px,5vw,58px);
+      line-height:1.08;
+      margin:0;
+      color:var(--blue-dark);
+      font-weight:850;
+      text-transform:uppercase;
+      letter-spacing:.02em;
+    }
+
+    .title-rule{
+      width:min(520px, 75vw);
+      height:5px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin:22px auto 34px;
+      border-radius:999px;
+    }
+
+    .name-panel{
+      width:min(820px,100%);
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:22px;
+      box-shadow:0 8px 18px rgba(31, 73, 112, .08);
+      margin-bottom:24px;
+    }
+
+    .name-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .field{ text-align:left; }
+
+    label{
+      display:block;
+      font-size:14px;
+      font-weight:800;
+      color:var(--blue-dark);
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      margin-bottom:8px;
+    }
+
+    input{
+      width:100%;
+      padding:13px 14px;
+      font-size:18px;
+      border:1px solid #8ea4ba;
+      border-radius:10px;
+      background:#fff;
+      color:var(--ink);
+      text-transform:uppercase;
+      outline:none;
+    }
+
+    input:focus{
+      border-color:var(--blue);
+      box-shadow:0 0 0 3px rgba(31,95,153,.12);
+    }
+
+    .email-field{
+      margin-top:18px;
+    }
+
+    .email-input{
+      text-transform:none;
+    }
+
+    .instruction{
+      width:min(820px,100%);
+      border-left:6px solid var(--gold);
+      padding:18px 22px;
+      font-size:20px;
+      line-height:1.5;
+      margin:0 auto 30px;
+      text-align:left;
+      background:var(--blue-soft);
+      border-radius:12px;
+    }
+
+    .ready{
+      font-size:28px;
+      font-weight:800;
+      color:var(--blue-dark);
+      margin:0 0 18px;
+    }
+
+    button{
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+      cursor:pointer;
+      font-weight:800;
+      transition:.18s ease;
+    }
+
+    .main-btn{
+      padding:13px 30px;
+      font-size:17px;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+      border-radius:999px;
+      border:1px solid var(--blue-dark);
+      color:#fff;
+      background:linear-gradient(180deg, var(--blue), var(--blue-dark));
+      box-shadow:0 8px 16px rgba(31,95,153,.20);
+    }
+
+    .main-btn:hover{
+      transform:translateY(-1px);
+      filter:brightness(1.04);
+    }
+
+    .secondary-btn{
+      background:#fff;
+      color:var(--blue-dark);
+      border:1px solid var(--blue-dark);
+      box-shadow:none;
+    }
+
+    .test-area{
+      padding:34px 42px 36px;
+    }
+
+    .test-header{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:22px 24px;
+      margin-bottom:24px;
+      box-shadow:0 8px 18px rgba(31, 73, 112, .06);
+      position:sticky;
+      top:0;
+      z-index:3;
+    }
+
+    .test-title{
+      font-size:32px;
+      font-weight:850;
+      text-align:center;
+      text-transform:uppercase;
+      color:var(--blue-dark);
+      margin:0 0 16px;
+      letter-spacing:.025em;
+    }
+
+    .header-rule{
+      height:3px;
+      background:linear-gradient(90deg, var(--blue-dark), var(--gold));
+      border-radius:999px;
+      margin-bottom:18px;
+    }
+
+    .info-line{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:16px;
+      font-size:17px;
+      align-items:center;
+    }
+
+    .progress-pill{
+      border:1px solid var(--line);
+      background:var(--blue-soft);
+      color:var(--blue-dark);
+      border-radius:999px;
+      padding:8px 14px;
+      font-weight:800;
+    }
+
+    .question-list{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .question-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:22px 24px;
+      box-shadow:0 8px 18px rgba(31, 73, 112, .06);
+    }
+
+    .question-top{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:flex-start;
+      border-bottom:1px solid var(--line);
+      padding-bottom:12px;
+      margin-bottom:16px;
+    }
+
+    .q-number{
+      color:var(--blue-dark);
+      font-weight:900;
+      font-size:18px;
+      white-space:nowrap;
+    }
+
+    .q-topic{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+      font-weight:800;
+      text-align:right;
+    }
+
+    .question-text{
+      font-size:clamp(20px,2.2vw,27px);
+      line-height:1.38;
+      margin-bottom:16px;
+    }
+
+    .question-body{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:16px;
+    }
+
+    .question-card.has-graph .question-body{
+      grid-template-columns:minmax(300px, 430px) 1fr;
+      align-items:start;
+    }
+
+    .graph-box{
+      border:1px solid #8ea4ba;
+      border-radius:12px;
+      background:#fff;
+      padding:12px;
+      overflow:hidden;
+    }
+
+    .graph-title{
+      font-size:13px;
+      color:var(--muted);
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      margin-bottom:8px;
+      text-align:center;
+    }
+
+    svg.graph{
+      display:block;
+      width:100%;
+      height:auto;
+      max-height:360px;
+    }
+
+    .choices{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px 14px;
+    }
+
+    .choice{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      border:1px solid #9db0c3;
+      border-radius:12px;
+      padding:13px 14px;
+      min-height:58px;
+      cursor:pointer;
+      background:#fff;
+      font-size:clamp(18px,1.8vw,23px);
+      line-height:1.35;
+    }
+
+    .choice:hover{
+      background:#f4f8fc;
+      border-color:var(--blue);
+    }
+
+    .choice,
+    .choice span{
+      font-weight:400;
+    }
+
+    .choice input{
+      width:18px;
+      height:18px;
+      padding:0;
+      margin:3px 0 0 0;
+      flex:0 0 auto;
+      text-transform:none;
+    }
+
+    .choice.selected{
+      background:#eef6ff;
+      outline:3px solid var(--blue-dark);
+    }
+
+    .submit-panel{
+      margin-top:26px;
+      padding:24px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:#fff;
+      text-align:center;
+      box-shadow:0 8px 18px rgba(31, 73, 112, .06);
+    }
+
+    .submit-panel p{
+      margin:0 0 16px;
+      font-size:18px;
+      color:var(--muted);
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background:rgba(10,20,35,.42);
+      padding:20px;
+      z-index:10;
+    }
+
+    .modal.show{ display:grid; }
+
+    .result-box{
+      width:min(720px,95vw);
+      background:#fffdf8;
+      border:1px solid var(--line);
+      border-top:10px solid var(--blue-dark);
+      border-radius:18px;
+      padding:34px;
+      text-align:center;
+      color:var(--ink);
+      box-shadow:0 22px 60px rgba(0,0,0,.22);
+    }
+
+    .result-box h2{
+      font-size:32px;
+      color:var(--blue-dark);
+      margin:0 0 8px;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+    }
+
+    .result-subtitle{
+      color:var(--muted);
+      margin-bottom:20px;
+      font-size:17px;
+    }
+
+    .result-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin:18px 0 24px;
+      text-align:left;
+    }
+
+    .result-item{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:14px;
+      background:#fff;
+    }
+
+    .result-label{
+      font-size:13px;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:800;
+      letter-spacing:.07em;
+      margin-bottom:5px;
+    }
+
+    .result-value{
+      font-size:22px;
+      font-weight:850;
+      color:var(--ink);
+    }
+
+    .score{
+      font-size:54px;
+      font-weight:900;
+      color:var(--blue-dark);
+      margin:0;
+    }
+
+    .result-message{
+      font-size:19px;
+      line-height:1.45;
+      margin:0 0 24px;
+      color:var(--ink);
+    }
+
+    .result-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:center;
+    }
+
+    #printReport{ display:none; }
+
+
+    .mini-table{
+      border-collapse:collapse;
+      margin-top:8px;
+      width:100%;
+      font-size:16px;
+      background:#fff;
+    }
+
+    .mini-table th,
+    .mini-table td{
+      border:1px solid #7c8ea1;
+      padding:5px 8px;
+      text-align:center;
+    }
+
+    .table-label,
+    .graph-choice-label{
+      font-weight:800;
+      color:var(--blue-dark);
+      margin-bottom:5px;
+    }
+
+    .graph-choice{
+      width:100%;
+      text-align:center;
+    }
+
+    .graph-choice svg{
+      width:min(180px,100%);
+      height:auto;
+    }
+
+    .question-extra{
+      margin:12px 0 4px;
+    }
+      background:#fff;
+    }
+
+
+    .teacher-link{
+      margin-top:18px;
+      background:#fff;
+      color:var(--blue-dark);
+      border:1px solid var(--blue-dark);
+      box-shadow:none;
+      padding:10px 22px;
+      font-size:14px;
+    }
+
+    .teacher-modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background:rgba(10,20,35,.48);
+      padding:20px;
+      z-index:20;
+    }
+
+    .teacher-modal.show{
+      display:grid;
+    }
+
+    .teacher-box{
+      width:min(980px,96vw);
+      max-height:88vh;
+      overflow:auto;
+      background:#fffdf8;
+      border:1px solid var(--line);
+      border-top:10px solid var(--blue-dark);
+      border-radius:18px;
+      padding:28px;
+      color:var(--ink);
+      box-shadow:0 22px 60px rgba(0,0,0,.25);
+    }
+
+    .teacher-box h2{
+      margin:0 0 6px;
+      color:var(--blue-dark);
+      text-transform:uppercase;
+      letter-spacing:.03em;
+      font-size:30px;
+      text-align:center;
+    }
+
+    .teacher-note{
+      text-align:center;
+      color:var(--muted);
+      margin:0 0 20px;
+      font-size:15px;
+    }
+
+    .teacher-passcode{
+      width:min(420px,100%);
+      margin:0 auto 18px;
+      display:grid;
+      gap:10px;
+    }
+
+    .teacher-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin:16px 0;
+    }
+
+    .teacher-table-wrap{
+      overflow:auto;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fff;
+      margin-top:16px;
+    }
+
+    table.teacher-table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+      min-width:760px;
+    }
+
+    .teacher-table th,
+    .teacher-table td{
+      border-bottom:1px solid #d8e1ec;
+      padding:10px 12px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    .teacher-table th{
+      background:var(--blue-soft);
+      color:var(--blue-dark);
+      text-transform:uppercase;
+      font-size:12px;
+      letter-spacing:.05em;
+    }
+
+    .teacher-table tr:hover td{
+      background:#f8fbff;
+    }
+
+    .summary-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin:16px 0;
+    }
+
+    .summary-card{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:12px;
+      padding:13px;
+      text-align:center;
+    }
+
+    .summary-label{
+      font-size:12px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      font-weight:800;
+      margin-bottom:4px;
+    }
+
+    .summary-value{
+      font-size:24px;
+      color:var(--blue-dark);
+      font-weight:900;
+    }
+
+    .teacher-status{
+      text-align:center;
+      color:var(--muted);
+      margin-top:12px;
+      font-size:15px;
+    }
+
+    @media(max-width:800px){
+      .summary-grid{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+
+    @media print{
+      body{ background:#fff; }
+      body.printing-result .page,
+      body.printing-result .modal{ display:none !important; }
+      body.printing-result #printReport{ display:block !important; }
+
+      #printReport{
+        padding:30px;
+        color:#000;
+        font-family:Arial, Helvetica, sans-serif;
+      }
+
+      .print-sheet{
+        border:2px solid #000;
+        padding:26px;
+      }
+
+      .print-title{
+        text-align:center;
+        font-size:28px;
+        font-weight:800;
+        text-transform:uppercase;
+        margin-bottom:6px;
+      }
+
+      .print-subtitle{
+        text-align:center;
+        font-size:16px;
+        margin-bottom:24px;
+      }
+
+      .print-info{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+        margin-bottom:22px;
+        font-size:16px;
+      }
+
+      .print-info div{
+        border-bottom:1px solid #000;
+        padding:8px 0;
+      }
+
+      .print-score{
+        text-align:center;
+        border:2px solid #000;
+        padding:18px;
+        font-size:30px;
+        font-weight:800;
+        margin-bottom:22px;
+      }
+
+      .print-answers{
+        display:grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap:8px 18px;
+        font-size:14px;
+      }
+
+      .print-answer{
+        border-bottom:1px solid #999;
+        padding:5px 0;
+      }
+    }
+
+    @media(max-width:900px){
+      .page{
+        width:96vw;
+        margin:16px auto;
+        border-radius:14px;
+      }
+
+      .cover,
+      .test-area{
+        padding:24px 18px;
+      }
+
+      .name-row,
+      .info-line,
+      .question-card.has-graph .question-body,
+      .choices,
+      .result-grid{
+        grid-template-columns:1fr;
+      }
+
+      .test-header{
+        position:static;
+      }
+
+      .test-title{
+        font-size:25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top-strip"></div>
+
+    <section id="coverScreen" class="screen active">
+      <div class="cover">
+        <div class="test-label">Interactive Practice Test</div>
+        <h1>Direct and Inverse Variation</h1>
+        <div class="title-rule"></div>
+
+        <div class="name-panel">
+          <div class="name-row">
+            <div class="field">
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text" autocomplete="off" placeholder="Enter first name">
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text" autocomplete="off" placeholder="Enter last name">
+            </div>
+          </div>
+
+          <div class="field email-field">
+            <label for="schoolEmail">Email</label>
+            <input id="schoolEmail" class="email-input" type="email" autocomplete="off" placeholder="EMAIL">
+          </div>
+        </div>
+
+        <div class="instruction">
+          This is a practice test consisting of <strong>30 questions</strong>.
+          Results will be revealed once the test is completed.
+        </div>
+
+        <div class="ready">Ready To Start?</div>
+        <button id="startBtn" class="main-btn">Start Test</button>
+        <button id="teacherBtn" class="main-btn teacher-link">Teacher Results</button>
+      </div>
+    </section>
+
+    <section id="testScreen" class="screen">
+      <div class="test-area">
+        <div class="test-header">
+          <div class="test-title">Direct and Inverse Variation</div>
+          <div class="header-rule"></div>
+          <div class="info-line">
+            <div id="studentName">Name: ______________________________</div>
+            <div id="progressText" class="progress-pill">0 of 30 answered</div>
+          </div>
+        </div>
+
+        <div id="questionList" class="question-list"></div>
+
+        <div class="submit-panel">
+          <p>Check that all questions are answered before submitting.</p>
+          <button id="submitBtn" class="main-btn">Submit Test</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal">
+    <div class="result-box">
+      <h2>Practice Test Completed</h2>
+      <div class="result-subtitle">Final result report</div>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-label">Student</div>
+          <div id="finalName" class="result-value"></div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Test</div>
+          <div class="result-value">Direct and Inverse Variation</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Score</div>
+          <div id="scoreText" class="score"></div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Percentage</div>
+          <div id="percentText" class="result-value"></div>
+        </div>
+      </div>
+
+      <div id="resultMessage" class="result-message"></div>
+      <div id="saveStatus" class="result-message" style="font-size:15px; margin-top:-12px;"></div>
+
+      <div class="result-actions">
+        <button id="printBtn" class="main-btn">Print My Result</button>
+        <button id="tryAgainBtn" class="main-btn secondary-btn">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="teacherModal" class="teacher-modal">
+    <div class="teacher-box">
+      <h2>Teacher Results</h2>
+      <p class="teacher-note">Enter the teacher passcode to view submitted student results.</p>
+
+      <div id="teacherLogin" class="teacher-passcode">
+        <label for="teacherPasscode">Passcode</label>
+        <input id="teacherPasscode" type="password" placeholder="Enter passcode">
+        <button id="unlockTeacherBtn" class="main-btn">View Results</button>
+      </div>
+
+      <div id="teacherDashboard" style="display:none;">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-label">Submissions</div>
+            <div id="summarySubmissions" class="summary-value">0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Students</div>
+            <div id="summaryStudents" class="summary-value">0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Average</div>
+            <div id="summaryAverage" class="summary-value">0%</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Highest</div>
+            <div id="summaryHighest" class="summary-value">0%</div>
+          </div>
+        </div>
+
+        <div class="teacher-actions">
+          <button id="refreshResultsBtn" class="main-btn">Refresh Results</button>
+          <button id="closeTeacherBtn" class="main-btn secondary-btn">Close</button>
+        </div>
+
+        <div class="teacher-table-wrap">
+          <table class="teacher-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Attempt</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Completed</th>
+              </tr>
+            </thead>
+            <tbody id="teacherResultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="teacherStatus" class="teacher-status"></div>
+    </div>
+  </div>
+
+
+  <section id="printReport"></section>
+
+  <script>
+    function uniquePoints(points){
+      const out = [];
+      points.forEach(p => {
+        const exists = out.some(q => Math.abs(q.x - p.x) < 1e-6 && Math.abs(q.y - p.y) < 1e-6);
+        if(!exists){ out.push(p); }
+      });
+      return out;
+    }
+
+    function lineEndpoints(m, b){
+      const pts = [];
+      const min = -5, max = 5;
+
+      const yLeft = m * min + b;
+      if(yLeft >= min && yLeft <= max) pts.push({x:min, y:yLeft});
+
+      const yRight = m * max + b;
+      if(yRight >= min && yRight <= max) pts.push({x:max, y:yRight});
+
+      if(m !== 0){
+        const xBottom = (min - b) / m;
+        if(xBottom >= min && xBottom <= max) pts.push({x:xBottom, y:min});
+
+        const xTop = (max - b) / m;
+        if(xTop >= min && xTop <= max) pts.push({x:xTop, y:max});
+      }
+
+      const uniq = uniquePoints(pts);
+      if(uniq.length >= 2) return [uniq[0], uniq[1]];
+      return [{x:min, y:yLeft}, {x:max, y:yRight}];
+    }
+
+    function coordToPx(x, y){
+      const left = 50;
+      const top = 30;
+      const unit = 26;
+      return {
+        px: left + (x + 5) * unit,
+        py: top + (5 - y) * unit
+      };
+    }
+
+    function graphSvg(spec){
+      const left = 50, top = 30, size = 260, unit = 26;
+      let lineMarkup = "";
+
+      if(spec.kind === "line"){
+        const [p1, p2] = lineEndpoints(spec.m, spec.b);
+        const a = coordToPx(p1.x, p1.y);
+        const b = coordToPx(p2.x, p2.y);
+        lineMarkup = `<line x1="${a.px}" y1="${a.py}" x2="${b.px}" y2="${b.py}" stroke="#163f66" stroke-width="2.4" stroke-linecap="round"/>`;
+      } else if(spec.kind === "multiLine"){
+        const colors = ["#163f66", "#9b6a00", "#6f3f8f", "#2f6f4f"];
+        lineMarkup = spec.lines.map((ln, idx) => {
+          const [p1, p2] = lineEndpoints(ln.m, 0);
+          const a = coordToPx(p1.x, p1.y);
+          const b = coordToPx(p2.x, p2.y);
+          const labelPoint = coordToPx(ln.labelX, ln.m * ln.labelX);
+          return `
+            <line x1="${a.px}" y1="${a.py}" x2="${b.px}" y2="${b.py}" stroke="${colors[idx % colors.length]}" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="${labelPoint.px}" cy="${labelPoint.py}" r="10" fill="#ffffff" stroke="${colors[idx % colors.length]}" stroke-width="2"/>
+            <text x="${labelPoint.px}" y="${labelPoint.py + 4}" text-anchor="middle" font-size="12" fill="${colors[idx % colors.length]}" font-weight="900">${ln.label}</text>
+          `;
+        }).join("");
+      } else if(spec.kind === "horizontal"){
+        const a = coordToPx(-5, spec.y);
+        const b = coordToPx(5, spec.y);
+        lineMarkup = `<line x1="${a.px}" y1="${a.py}" x2="${b.px}" y2="${b.py}" stroke="#163f66" stroke-width="2.4" stroke-linecap="round"/>`;
+      } else if(spec.kind === "vertical"){
+        const a = coordToPx(spec.x, -5);
+        const b = coordToPx(spec.x, 5);
+        lineMarkup = `<line x1="${a.px}" y1="${a.py}" x2="${b.px}" y2="${b.py}" stroke="#163f66" stroke-width="2.4" stroke-linecap="round"/>`;
+      }
+
+      let gridLines = "";
+      let labels = "";
+
+      for(let i = -5; i <= 5; i++){
+        const x = left + (i + 5) * unit;
+        const y = top + (5 - i) * unit;
+        gridLines += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top + size}" stroke="#b2beca" stroke-width="1.3"/>`;
+        gridLines += `<line x1="${left}" y1="${y}" x2="${left + size}" y2="${y}" stroke="#b2beca" stroke-width="1.3"/>`;
+
+        labels += `<text x="${x}" y="${top + size + 18}" text-anchor="middle" font-size="10.5" fill="#314257">${i}</text>`;
+        if(i !== 0){
+          labels += `<text x="${left - 14}" y="${y + 3.5}" text-anchor="middle" font-size="10.5" fill="#314257">${i}</text>`;
+        }
+      }
+
+      return `
+        <div class="graph-box">
+          <div class="graph-title">Coordinate Plane</div>
+          <svg class="graph" viewBox="0 0 360 330" aria-label="coordinate graph">
+            <rect x="${left}" y="${top}" width="${size}" height="${size}" fill="#ffffff" stroke="#7c8ea1" stroke-width="1.8"/>
+            ${gridLines}
+            <line x1="${left}" y1="${top + 5 * unit}" x2="${left + size}" y2="${top + 5 * unit}" stroke="#172033" stroke-width="2.2"/>
+            <line x1="${left + 5 * unit}" y1="${top}" x2="${left + 5 * unit}" y2="${top + size}" stroke="#172033" stroke-width="2.2"/>
+            ${lineMarkup}
+            ${labels}
+            <text x="${left + size + 14}" y="${top + 5 * unit + 4}" font-size="13" fill="#172033" font-weight="700">x</text>
+            <text x="${left + 5 * unit + 6}" y="${top - 8}" font-size="13" fill="#172033" font-weight="700">y</text>
+            <text x="${left + 5 * unit + 6}" y="${top + 5 * unit + 16}" font-size="10.5" fill="#172033">0</text>
+          </svg>
+        </div>
+      `;
+    }
+
+
+    /* ==========================================================
+       SUPABASE SETTINGS
+       Replace the three values below with your own Supabase details.
+
+       1. SUPABASE_URL
+          Example: "https://abcdefghijk.supabase.co"
+
+       2. SUPABASE_ANON_KEY
+          Use your public anon key from Supabase:
+          Project Settings → API → Project API keys → anon public
+
+       3. SUPABASE_TABLE
+          Suggested table name: direct_inverse_variation_results
+
+       Suggested Supabase table columns:
+
+       id                 uuid, primary key, default: gen_random_uuid()
+       created_at          timestamptz, default: now()
+       first_name          text
+       last_name           text
+       student_name        text
+       student_email       text
+       test_title          text
+       attempt             int4
+       score               int4
+       total_questions     int4
+       percentage          int4
+       answers             jsonb
+       completed_at        timestamptz
+
+       SQL you can run in Supabase SQL Editor:
+
+       create table if not exists direct_inverse_variation_results (
+         id uuid primary key default gen_random_uuid(),
+         created_at timestamptz default now(),
+         first_name text,
+         last_name text,
+         student_name text,
+         student_email text,
+         test_title text,
+         attempt int4,
+         score int4,
+         total_questions int4,
+         percentage int4,
+         answers jsonb,
+         completed_at timestamptz
+       );
+
+       -- Use this if your table already existed before the Email field was added.
+       alter table direct_inverse_variation_results
+       add column if not exists student_email text;
+
+       alter table direct_inverse_variation_results enable row level security;
+
+       create policy if not exists "Allow public insert for practice test"
+       on direct_inverse_variation_results
+       for insert
+       to anon
+       with check (true);
+
+       create policy if not exists "Allow public select for teacher results"
+       on direct_inverse_variation_results
+       for select
+       to anon
+       using (true);
+
+       ========================================================== */
+
+    const SUPABASE_URL = "https://fpqmmpjcreofyujkfrda.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_PvlttSZZTobD3qcfb8-s8Q_elIOLyn0";
+    const SUPABASE_TABLE = "direct_inverse_variation_results";
+
+    const supabaseEnabled =
+      SUPABASE_URL !== "PASTE_YOUR_SUPABASE_URL_HERE" &&
+      SUPABASE_ANON_KEY !== "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+
+    const supabaseClient = supabaseEnabled
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    async function saveResultToSupabase(){
+      if(!supabaseEnabled || !supabaseClient){
+        console.log("Supabase is not connected yet. Add your URL and anon key in the script.");
+        return { saved:false, reason:"Supabase not configured" };
+      }
+
+      const answerPayload = testQuestions.map((item, index) => {
+        const studentAnswer = answers[index];
+        return {
+          question_number: index + 1,
+          topic: item.topic,
+          question: item.q,
+          selected_answer: Array.isArray(studentAnswer)
+            ? studentAnswer.map(letterFromIndex)
+            : letterFromIndex(studentAnswer),
+          correct_answer: Array.isArray(item.a)
+            ? item.a.map(letterFromIndex)
+            : letterFromIndex(item.a),
+          is_correct: isCorrectAnswer(studentAnswer, item.a)
+        };
+      });
+
+      const row = {
+        first_name: firstName,
+        last_name: lastName,
+        student_name: `${firstName} ${lastName}`,
+        student_email: schoolEmail,
+        test_title: "Direct and Inverse Variation",
+        attempt: currentAttempt,
+        score: latestScore,
+        total_questions: testQuestions.length,
+        percentage: latestPercent,
+        answers: answerPayload,
+        completed_at: new Date().toISOString()
+      };
+
+      const { error } = await supabaseClient
+        .from(SUPABASE_TABLE)
+        .insert([row]);
+
+      if(error){
+        console.error("Supabase save error:", error);
+        return { saved:false, reason:error.message };
+      }
+
+      return { saved:true };
+    }
+
+
+    const TEACHER_PASSCODE = "DELTA8231970";
+
+    async function loadTeacherResults(){
+      const teacherStatus = document.getElementById("teacherStatus");
+      const teacherResultsBody = document.getElementById("teacherResultsBody");
+
+      if(!supabaseEnabled || !supabaseClient){
+        teacherStatus.textContent = "Supabase is not connected. Check the URL and anon key in the script.";
+        return;
+      }
+
+      teacherStatus.textContent = "Loading results...";
+      teacherResultsBody.innerHTML = "";
+
+      const { data, error } = await supabaseClient
+        .from(SUPABASE_TABLE)
+        .select("first_name,last_name,student_name,student_email,attempt,score,total_questions,percentage,completed_at,created_at")
+        .order("completed_at", { ascending:false });
+
+      if(error){
+        console.error("Teacher results error:", error);
+        teacherStatus.textContent = "Could not load results. You may need to add a SELECT policy in Supabase.";
+        return;
+      }
+
+      const rows = data || [];
+      const uniqueStudents = new Set(rows.map(r => (r.student_name || `${r.first_name || ""} ${r.last_name || ""}`).trim().toUpperCase()).filter(Boolean));
+      const average = rows.length ? Math.round(rows.reduce((s,r) => s + Number(r.percentage || 0), 0) / rows.length) : 0;
+      const highest = rows.length ? Math.max(...rows.map(r => Number(r.percentage || 0))) : 0;
+
+      document.getElementById("summarySubmissions").textContent = rows.length;
+      document.getElementById("summaryStudents").textContent = uniqueStudents.size;
+      document.getElementById("summaryAverage").textContent = `${average}%`;
+      document.getElementById("summaryHighest").textContent = `${highest}%`;
+
+      teacherResultsBody.innerHTML = rows.map((r, index) => {
+        const name = r.student_name || `${r.first_name || ""} ${r.last_name || ""}`.trim();
+        const completedRaw = r.completed_at || r.created_at;
+        const completed = completedRaw ? new Date(completedRaw).toLocaleString() : "";
+        return `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${name}</td>
+            <td>${r.student_email || ""}</td>
+            <td>${r.attempt || ""}</td>
+            <td>${r.score || 0} / ${r.total_questions || 30}</td>
+            <td>${r.percentage || 0}%</td>
+            <td>${completed}</td>
+          </tr>
+        `;
+      }).join("");
+
+      teacherStatus.textContent = rows.length ? "Results loaded." : "No student results found yet.";
+    }
+
+    function choiceSet(correct, wrongs){
+      return {
+        c:[correct, ...wrongs],
+        a:0
+      };
+    }
+
+    function makeQuestionSet(attempt){
+      function directEq(k){
+        if(k === 1) return "\\(y=x\\)";
+        if(k === -1) return "\\(y=-x\\)";
+        return `\\(y=${k}x\\)`;
+      }
+
+      function inverseEq(k){
+        return `\\(y=\\frac{${k}}{x}\\)`;
+      }
+
+      function ratioEq(k){
+        return `\\(\\frac{y}{x}=${k}\\)`;
+      }
+
+      function productEq(k){
+        return `\\(xy=${k}\\)`;
+      }
+
+      function tableHTML(xs, ys){
+        return `<table class="mini-table"><tr><th>\\(x\\)</th>${xs.map(v => `<td>${v}</td>`).join("")}</tr><tr><th>\\(y\\)</th>${ys.map(v => `<td>${v}</td>`).join("")}</tr></table>`;
+      }
+
+      function tableChoice(label, xs, ys){
+        return `<div class="table-choice"><div class="table-label">${label}</div>${tableHTML(xs, ys)}</div>`;
+      }
+
+      function variationEquation(rel, k){
+        return rel === "Direct" ? directEq(k) : inverseEq(k);
+      }
+
+      function solveY(rel, k, x){
+        return rel === "Direct" ? k * x : k / x;
+      }
+
+      function solveX(rel, k, y){
+        return rel === "Direct" ? y / k : k / y;
+      }
+
+      function completeTableHTML(rows){
+        const cells = value => value === null || value === undefined ? "?" : value;
+        return `<table class="mini-table">
+          <tr><th>x</th><th>y</th><th>k</th><th>Relationship</th><th>Equation</th></tr>
+          ${rows.map(r => `<tr>
+            <td>${cells(r.x)}</td>
+            <td>${cells(r.y)}</td>
+            <td>${cells(r.k)}</td>
+            <td>${cells(r.rel)}</td>
+            <td>${r.eq || "?"}</td>
+          </tr>`).join("")}
+        </table>`;
+      }
+
+      function oneRowTableHTML(row){
+        return completeTableHTML([row]);
+      }
+
+      function relationshipText(rel){
+        return rel === "Direct" ? "direct" : "inverse";
+      }
+
+      function completeTableAnswer(row){
+        const equation = variationEquation(row.rel, row.k);
+        return `\\(x=${row.x}\\), \\(y=${row.y}\\), \\(k=${row.k}\\), ${relationshipText(row.rel)}, ${equation}`;
+      }
+
+      function completeTableChoice(row, kind){
+        if(kind === "correct") return completeTableAnswer(row);
+
+        if(kind === "wrongRelationship"){
+          const rel = row.rel === "Direct" ? "Inverse" : "Direct";
+          return `\\(x=${row.x}\\), \\(y=${row.y}\\), \\(k=${row.k}\\), ${relationshipText(rel)}, ${variationEquation(rel, row.k)}`;
+        }
+
+        if(kind === "wrongK"){
+          const wrongK = row.rel === "Direct" ? row.x + row.y : Math.max(1, Math.abs(row.y - row.x));
+          return `\\(x=${row.x}\\), \\(y=${row.y}\\), \\(k=${wrongK}\\), ${relationshipText(row.rel)}, ${variationEquation(row.rel, wrongK)}`;
+        }
+
+        const wrongY = row.y + (row.rel === "Direct" ? row.k : 2);
+        return `\\(x=${row.x}\\), \\(y=${wrongY}\\), \\(k=${row.k}\\), ${relationshipText(row.rel)}, ${variationEquation(row.rel, row.k)}`;
+      }
+
+
+      function completeTableMissingChoice(originalRow, completedRow, kind){
+        let row = {...completedRow};
+
+        if(kind === "wrongRelationship"){
+          row.rel = completedRow.rel === "Direct" ? "Inverse" : "Direct";
+        }else if(kind === "wrongK"){
+          row.k = completedRow.rel === "Direct"
+            ? completedRow.x + completedRow.y
+            : Math.max(1, Math.abs(completedRow.y - completedRow.x));
+        }else if(kind === "wrongY"){
+          if(originalRow.x === null || originalRow.x === undefined){
+            row.x = completedRow.x + 1;
+          }else if(originalRow.y === null || originalRow.y === undefined){
+            row.y = completedRow.y + (completedRow.rel === "Direct" ? completedRow.k : 2);
+          }else if(originalRow.k === null || originalRow.k === undefined){
+            row.k = completedRow.k + 2;
+          }else{
+            row.k = completedRow.k + 2;
+          }
+        }
+
+        const parts = [];
+        if(originalRow.x === null || originalRow.x === undefined) parts.push(`\\(x=${row.x}\\)`);
+        if(originalRow.y === null || originalRow.y === undefined) parts.push(`\\(y=${row.y}\\)`);
+        if(originalRow.k === null || originalRow.k === undefined) parts.push(`\\(k=${row.k}\\)`);
+        if(originalRow.rel === null || originalRow.rel === undefined) parts.push(relationshipText(row.rel));
+        if(!originalRow.eq || originalRow.eq === "?") parts.push(variationEquation(row.rel, row.k));
+
+        return parts.join(", ");
+      }
+
+
+      function graphOption(label, kind){
+        const paths = {
+          inverse:`<path d="M35 25 C42 90, 95 130, 165 136" fill="none" stroke="#163f66" stroke-width="4" stroke-linecap="round"/>`,
+          direct:`<path d="M25 155 L165 25" fill="none" stroke="#163f66" stroke-width="4" stroke-linecap="round"/>`,
+          affine:`<path d="M25 122 L165 55" fill="none" stroke="#163f66" stroke-width="4" stroke-linecap="round"/>`,
+          downLine:`<path d="M35 30 L155 150" fill="none" stroke="#163f66" stroke-width="4" stroke-linecap="round"/>`,
+          parabola:`<path d="M35 145 C65 40, 125 40, 160 145" fill="none" stroke="#163f66" stroke-width="4" stroke-linecap="round"/>`,
+          increasingCurve:`<path d="M25 148 C75 148, 142 105, 160 35" fill="none" stroke="#163f66" stroke-width="4" stroke-linecap="round"/>`,
+          quarterCircle:`<path d="M40 40 C105 35, 150 82, 150 150" fill="none" stroke="#163f66" stroke-width="4" stroke-linecap="round"/>`
+        };
+        return `<div class="graph-choice"><div class="graph-choice-label">${label}</div><svg viewBox="0 0 190 180" aria-label="${label}"><line x1="25" y1="155" x2="170" y2="155" stroke="#172033" stroke-width="3"/><line x1="25" y1="155" x2="25" y2="18" stroke="#172033" stroke-width="3"/><polygon points="170,155 158,149 158,161" fill="#172033"/><polygon points="25,18 19,30 31,30" fill="#172033"/>${paths[kind]}</svg></div>`;
+      }
+
+      const d = {
+        1:{
+          directK:6, directPoint:[4,24], directX:9, directY:54,
+          inverseK:48, inversePoint:[6,8], inverseX:12, inverseY:4,
+          workers:[24,18,36,12], food:[90,20,18,15], recipe:[3,6,12,24], machine:[150,3,12,600], run:[5,35,70,10],
+          tableXs:[2,3,4,6], tableDirect:[8,12,16,24], tableInverse:[24,16,12,8], tableBad:[5,8,13,20],
+          pointD1:[5,35], pointD2:[12,84], pointI1:[4,18], pointI2:[9,8], storage:[80,15,100,12],
+          tableComplete:[
+            {x:3, y:15, k:null, rel:"Direct", eq:"?"},
+            {x:null, y:6, k:24, rel:"Inverse", eq:"?"},
+            {x:8, y:null, k:4, rel:"Direct", eq:"?"},
+            {x:5, y:9, k:null, rel:"Inverse", eq:"?"}
+          ]
+        },
+        2:{
+          directK:4, directPoint:[7,28], directX:11, directY:44,
+          inverseK:60, inversePoint:[5,12], inverseX:15, inverseY:4,
+          workers:[30,20,50,12], food:[72,25,12,9], recipe:[4,8,16,32], machine:[210,6,18,630], run:[3,27,81,9],
+          tableXs:[3,4,5,6], tableDirect:[12,16,20,24], tableInverse:[20,15,12,10], tableBad:[9,13,18,24],
+          pointD1:[6,30], pointD2:[14,70], pointI1:[3,20], pointI2:[12,5], storage:[120,10,150,8],
+          tableComplete:[
+            {x:4, y:28, k:null, rel:"Direct", eq:"?"},
+            {x:null, y:8, k:40, rel:"Inverse", eq:"?"},
+            {x:6, y:3, k:null, rel:"Inverse", eq:"?"},
+            {x:10, y:20, k:2, rel:"Direct", eq:"?"}
+          ]
+        },
+        3:{
+          directK:5, directPoint:[6,30], directX:13, directY:65,
+          inverseK:72, inversePoint:[8,9], inverseX:18, inverseY:4,
+          workers:[18,40,30,24], food:[100,12,75,16], recipe:[2,10,10,50], machine:[240,4,15,900], run:[6,48,80,10],
+          tableXs:[2,3,6,9], tableDirect:[10,15,30,45], tableInverse:[36,24,12,8], tableBad:[7,14,20,29],
+          pointD1:[4,22], pointD2:[10,55], pointI1:[6,14], pointI2:[21,4], storage:[60,20,75,16],
+          tableComplete:[
+            {x:4, y:12, k:null, rel:"Direct", eq:"?"},
+            {x:7, y:null, k:42, rel:"Inverse", eq:"?"},
+            {x:9, y:6, k:null, rel:"Inverse", eq:"?"},
+            {x:5, y:20, k:4, rel:"Direct", eq:"?"}
+          ]
+        }
+      }[attempt];
+
+      const directK = d.directK;
+      const inverseK = d.inverseK;
+      const directPoint = d.directPoint;
+      const inversePoint = d.inversePoint;
+      const workerAnswer = d.workers[0] * d.workers[1] / d.workers[2];
+      const storageAnswer = d.storage[0] * d.storage[1] / d.storage[2];
+      const foodAnswer = d.food[0] * d.food[2] / (d.food[0] + d.food[1]);
+      const recipeAnswer = d.recipe[1] * d.recipe[2] / d.recipe[0];
+      const machineAnswer = d.machine[0] / d.machine[1] * d.machine[2];
+      const runAnswer = d.run[1] / d.run[0] * d.run[3];
+
+      const completeRows = d.tableComplete.map(r => {
+        const rel = r.rel;
+        const k = r.k ?? (rel === "Direct" ? r.y / r.x : r.x * r.y);
+        const x = r.x ?? solveX(rel, k, r.y);
+        const y = r.y ?? solveY(rel, k, r.x);
+        return {x, y, k, rel, eq:r.eq};
+      });
+
+      const completeTarget1 = completeRows[0];
+      const completeTarget2 = completeRows[1];
+      const completeTarget3 = completeRows[2];
+
+      const questions = [
+        {
+          topic:"Complete Table",
+          q:"Complete the missing information in the row below.",
+          extraHTML: oneRowTableHTML(d.tableComplete[0]),
+          c:[
+            completeTableMissingChoice(d.tableComplete[0], completeRows[0], "correct"),
+            completeTableMissingChoice(d.tableComplete[0], completeRows[0], "wrongRelationship"),
+            completeTableMissingChoice(d.tableComplete[0], completeRows[0], "wrongK"),
+            completeTableMissingChoice(d.tableComplete[0], completeRows[0], "wrongY")
+          ],
+          a:0
+        },
+        {
+          topic:"Complete Table",
+          q:"Complete the missing information in the row below.",
+          extraHTML: oneRowTableHTML(d.tableComplete[1]),
+          c:[
+            completeTableMissingChoice(d.tableComplete[1], completeRows[1], "correct"),
+            completeTableMissingChoice(d.tableComplete[1], completeRows[1], "wrongRelationship"),
+            completeTableMissingChoice(d.tableComplete[1], completeRows[1], "wrongK"),
+            completeTableMissingChoice(d.tableComplete[1], completeRows[1], "wrongY")
+          ],
+          a:0
+        },
+        {
+          topic:"Complete Table",
+          q:"Complete the missing information in the row below.",
+          extraHTML: oneRowTableHTML(d.tableComplete[2]),
+          c:[
+            completeTableMissingChoice(d.tableComplete[2], completeRows[2], "correct"),
+            completeTableMissingChoice(d.tableComplete[2], completeRows[2], "wrongRelationship"),
+            completeTableMissingChoice(d.tableComplete[2], completeRows[2], "wrongK"),
+            completeTableMissingChoice(d.tableComplete[2], completeRows[2], "wrongY")
+          ],
+          a:0
+        },
+        {
+          topic:"Complete Table",
+          q:"Complete the missing information in the row below.",
+          extraHTML: oneRowTableHTML(d.tableComplete[3]),
+          c:[
+            completeTableMissingChoice(d.tableComplete[3], completeRows[3], "correct"),
+            completeTableMissingChoice(d.tableComplete[3], completeRows[3], "wrongRelationship"),
+            completeTableMissingChoice(d.tableComplete[3], completeRows[3], "wrongK"),
+            completeTableMissingChoice(d.tableComplete[3], completeRows[3], "wrongY")
+          ],
+          a:0
+        },
+        {
+          topic:"Graph",
+          q:"Identify the relationship shown in the graph.",
+          extraHTML: graphOption("Graph", "inverse"),
+          c:["direct variation", "inverse variation", "neither"],
+          a:1
+        },
+        {
+          topic:"Graph",
+          q:"Identify the relationship shown in the graph.",
+          extraHTML: graphOption("Graph", "direct"),
+          c:["direct variation", "inverse variation", "neither"],
+          a:0
+        },
+        {
+          topic:"Graph",
+          q:"Identify the relationship shown in the graph.",
+          extraHTML: graphOption("Graph", "increasingCurve"),
+          c:["direct variation", "inverse variation", "neither"],
+          a:2
+        },
+        {
+          topic:"Concept",
+          q:"Which equation shows that \\(p\\) and \\(q\\) vary inversely?",
+          c:["\\(pq=36\\)", "\\(p+q=36\\)", "\\(p-q=36\\)", "\\(\\frac{p}{q}=36\\)"],
+          a:0
+        },
+        {
+          topic:"Concept",
+          q:"Which algebraic statement represents direct variation between \\(x\\) and \\(y\\)?",
+          c:[ratioEq(directK), productEq(directK), `\\(x+y=${directK}\\)`, `\\(y-x=${directK}\\)`],
+          a:0
+        },
+        {
+          topic:"Direct Variation",
+          q:`\\(x\\) and \\(y\\) vary directly. If \\(x=${directPoint[0]}\\) when \\(y=${directPoint[1]}\\), find \\(k\\).`,
+          c:[`\\(${directK}\\)`, `\\(${directPoint[0] + directPoint[1]}\\)`, `\\(${directPoint[1] - directPoint[0]}\\)`, `\\(${directPoint[0] * directPoint[1]}\\)`],
+          a:0
+        },
+        {
+          topic:"Direct Variation",
+          q:`\\(x\\) and \\(y\\) vary directly. If \\(x=${directPoint[0]}\\) when \\(y=${directPoint[1]}\\), which equation is correct?`,
+          c:[directEq(directK), inverseEq(directPoint[1]), `\\(y=x+${directK}\\)`, `\\(x=${directK}y\\)`],
+          a:0
+        },
+        {
+          topic:"Inverse Variation",
+          q:`\\(x\\) and \\(y\\) vary inversely. If \\(x=${inversePoint[0]}\\) when \\(y=${inversePoint[1]}\\), find \\(k\\).`,
+          c:[`\\(${inverseK}\\)`, `\\(${inversePoint[1] - inversePoint[0]}\\)`, `\\(${inversePoint[0] + inversePoint[1]}\\)`, `\\(${Math.max(1, Math.round(inversePoint[1] / inversePoint[0]))}\\)`],
+          a:0
+        },
+        {
+          topic:"Inverse Variation",
+          q:`\\(x\\) and \\(y\\) vary inversely. If \\(x=${inversePoint[0]}\\) when \\(y=${inversePoint[1]}\\), which equation is correct?`,
+          c:[inverseEq(inverseK), directEq(inversePoint[1]), `\\(y=x+${inverseK}\\)`, ratioEq(inverseK)],
+          a:0
+        },
+        {
+          topic:"Direct Variation",
+          q:`For ${directEq(directK)}, find \\(y\\) when \\(x=${d.directX}\\).`,
+          c:[`\\(${d.directY}\\)`, `\\(${d.directX + directK}\\)`, `\\(${d.directX - directK}\\)`, `\\(${d.directY + directK}\\)`],
+          a:0
+        },
+        {
+          topic:"Direct Variation",
+          q:`\\(x\\) and \\(y\\) vary directly. If \\(y=${d.directY}\\) and \\(k=${directK}\\), find \\(x\\).`,
+          c:[`\\(${d.directX}\\)`, `\\(${d.directY + directK}\\)`, `\\(${d.directY - directK}\\)`, `\\(${directK}\\)`],
+          a:0
+        },
+        {
+          topic:"Inverse Variation",
+          q:`For ${inverseEq(inverseK)}, find \\(y\\) when \\(x=${d.inverseX}\\).`,
+          c:[`\\(${d.inverseY}\\)`, `\\(${d.inverseX + d.inverseY}\\)`, `\\(${d.inverseX - d.inverseY}\\)`, `\\(${inverseK / d.inverseY}\\)`],
+          a:0
+        },
+        {
+          topic:"Inverse Variation",
+          q:`\\(x\\) and \\(y\\) vary inversely. If \\(y=${d.inverseY}\\) and \\(k=${inverseK}\\), find \\(x\\).`,
+          c:[`\\(${d.inverseX}\\)`, `\\(${inverseK + d.inverseY}\\)`, `\\(${inverseK - d.inverseY}\\)`, `\\(${d.inverseY}\\)`],
+          a:0
+        },
+        {
+          topic:"Direct Word Problem",
+          q:`A machine fills ${d.machine[0]} bottles in ${d.machine[1]} minutes. At the same rate, how many bottles can it fill in ${d.machine[2]} minutes?`,
+          c:[`\\(${machineAnswer}\\) bottles`, `\\(${machineAnswer - 60}\\) bottles`, `\\(${machineAnswer + 90}\\) bottles`, `\\(${Math.round(machineAnswer/2)}\\) bottles`],
+          a:0
+        },
+        {
+          topic:"Inverse Word Problem",
+          q:`${d.workers[0]} workers can complete a mural in ${d.workers[1]} days. How many workers are needed to complete the same mural in ${d.workers[2]} days?`,
+          c:[`\\(${workerAnswer}\\) workers`, `\\(${workerAnswer + 4}\\) workers`, `\\(${workerAnswer + 8}\\) workers`, `\\(${Math.max(1, workerAnswer - 3)}\\) workers`],
+          a:0
+        },
+        {
+          topic:"Table",
+          q:"Which table represents direct variation?",
+          c:[
+            tableChoice("Table 1", d.tableXs, d.tableDirect),
+            tableChoice("Table 2", d.tableXs, d.tableBad),
+            tableChoice("Table 3", d.tableXs, d.tableInverse),
+            tableChoice("Table 4", d.tableXs, d.tableXs.map(x => x + 3))
+          ],
+          a:0
+        },
+        {
+          topic:"Table",
+          q:"Which table represents inverse variation?",
+          c:[
+            tableChoice("Table 1", d.tableXs, d.tableInverse),
+            tableChoice("Table 2", d.tableXs, d.tableDirect),
+            tableChoice("Table 3", d.tableXs, d.tableBad),
+            tableChoice("Table 4", d.tableXs, d.tableXs.map(x => 2 * x + 1))
+          ],
+          a:0
+        },
+        {
+          topic:"Table",
+          q:"The table below shows values of x and y. What relationship is shown?",
+          extraHTML: tableHTML(d.tableXs, d.tableDirect),
+          c:["direct variation", "inverse variation", "neither", "constant difference only"],
+          a:0
+        },
+        {
+          topic:"Direct Points",
+          q:`The points \\((${d.pointD1[0]},${d.pointD1[1]})\\) and \\((x,${d.pointD2[1]})\\) follow direct variation. Find \\(x\\).`,
+          c:[`\\(${d.pointD2[0]}\\)`, `\\(${d.pointD2[0] + 2}\\)`, `\\(${Math.max(1, d.pointD2[0] - 3)}\\)`, `\\(${d.pointD1[0] + d.pointD2[1]}\\)`],
+          a:0
+        },
+        {
+          topic:"Inverse Points",
+          q:`The points \\((${d.pointI1[0]},${d.pointI1[1]})\\) and \\((x,${d.pointI2[1]})\\) follow inverse variation. Find \\(x\\).`,
+          c:[`\\(${d.pointI2[0]}\\)`, `\\(${d.pointI2[0] + 3}\\)`, `\\(${Math.max(1, d.pointI2[0] - 4)}\\)`, `\\(${d.pointI1[0] + d.pointI1[1]}\\)`],
+          a:0
+        },
+        {
+          topic:"Equation",
+          q:`Which equation has constant of proportionality \\(k=${directK}\\) for direct variation?`,
+          c:[directEq(directK), inverseEq(directK), `\\(y=x+${directK}\\)`, `\\(xy=${directK}\\)`],
+          a:0
+        },
+        {
+          topic:"Equation",
+          q:`Which equation has constant of proportionality \\(k=${inverseK}\\) for inverse variation?`,
+          c:[inverseEq(inverseK), directEq(inverseK), `\\(y=x+${inverseK}\\)`, ratioEq(inverseK)],
+          a:0
+        },
+        {
+          topic:"Concept",
+          q:"Which situation does not represent inverse variation?",
+          c:[
+            "More people sharing the same pizza means fewer slices per person.",
+            "More people painting a house means fewer days to finish it.",
+            "More notebooks bought at the same price means a higher total cost.",
+            "More buses carrying the same number of students means fewer students per bus."
+          ],
+          a:2
+        },
+        {
+          topic:"Constant",
+          q:`For inverse variation, \\(y=${d.inverseY}\\) when \\(x=${d.inverseX}\\). What is the constant \\(k\\)?`,
+          c:[`\\(${inverseK}\\)`, `\\(${d.inverseX + d.inverseY}\\)`, `\\(${d.inverseX - d.inverseY}\\)`, `\\(${d.inverseX / d.inverseY}\\)`],
+          a:0
+        },
+        {
+          topic:"Direct Word Problem",
+          q:`A recipe uses ${d.recipe[1]} cups of water for ${d.recipe[0]} cups of oats. How many cups of water are needed for ${d.recipe[2]} cups of oats?`,
+          c:[`\\(${recipeAnswer}\\) cups`, `\\(${recipeAnswer + 4}\\) cups`, `\\(${Math.max(1, recipeAnswer - 5)}\\) cups`, `\\(${d.recipe[1] + d.recipe[2]}\\) cups`],
+          a:0
+        },
+        {
+          topic:"Inverse Word Problem",
+          q:`A food supply feeds ${d.storage[0]} students for ${d.storage[1]} days. If the same supply must feed ${d.storage[2]} students, how many days will it last?`,
+          c:[`\\(${storageAnswer}\\) days`, `\\(${storageAnswer + 4}\\) days`, `\\(${Math.max(1, storageAnswer - 3)}\\) days`, `\\(${d.storage[1]}\\) days`],
+          a:0
+        }
+      ];
+
+      const questionsWithRandomChoices = randomizeChoices(questions, attempt);
+      return randomizeQuestionOrder(questionsWithRandomChoices, attempt);
+    }
+
+
+    function seededRandom(seed){
+      let value = seed;
+      return function(){
+        value = (value * 9301 + 49297) % 233280;
+        return value / 233280;
+      };
+    }
+
+    function randomizeChoices(questions, attempt){
+      const desiredSingleAnswerPositions = [1, 2, 3, 0];
+
+      return questions.map((question, qIndex) => {
+        const choices = question.c.map((text, oldIndex) => ({ text, oldIndex }));
+        const rand = seededRandom(20260622 + attempt * 1000 + qIndex * 97);
+
+        for(let i = choices.length - 1; i > 0; i--){
+          const j = Math.floor(rand() * (i + 1));
+          [choices[i], choices[j]] = [choices[j], choices[i]];
+        }
+
+        if(Array.isArray(question.a)){
+          const newAnswers = question.a.map(oldAnswer => choices.findIndex(choice => choice.oldIndex === oldAnswer)).sort((a,b) => a-b);
+          return { ...question, c: choices.map(choice => choice.text), a: newAnswers };
+        }
+
+        const currentCorrectIndex = choices.findIndex(choice => choice.oldIndex === question.a);
+        const desiredIndex = desiredSingleAnswerPositions[(qIndex + attempt - 1) % desiredSingleAnswerPositions.length] % choices.length;
+
+        if(currentCorrectIndex !== desiredIndex){
+          [choices[currentCorrectIndex], choices[desiredIndex]] = [choices[desiredIndex], choices[currentCorrectIndex]];
+        }
+
+        return { ...question, c: choices.map(choice => choice.text), a: desiredIndex };
+      });
+    }
+
+    function seededShuffle(array){
+      let seed = 20260622;
+      const arr = array.map((item, originalIndex) => ({...item, originalIndex}));
+      function random(){
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      }
+      for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+
+    function randomizeQuestionOrder(questions, attempt){
+      const rand = seededRandom(909090 + attempt * 7777);
+      const arr = questions.map((item, originalIndex) => ({...item, originalIndex}));
+
+      const fixedStart = arr.slice(0, 4);
+      const shuffled = arr.slice(4);
+
+      for(let i = shuffled.length - 1; i > 0; i--){
+        const j = Math.floor(rand() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      return [...fixedStart, ...shuffled];
+    }
+
+    const maxAttempts = 3;
+    let currentAttempt = 1;
+    let testQuestions = makeQuestionSet(currentAttempt);
+    let answers = Array(testQuestions.length).fill(null);
+    let firstName = "";
+    let lastName = "";
+    let schoolEmail = "";
+    let latestScore = 0;
+    let latestPercent = 0;
+
+    const coverScreen = document.getElementById("coverScreen");
+    const testScreen = document.getElementById("testScreen");
+    const startBtn = document.getElementById("startBtn");
+    const firstInput = document.getElementById("firstName");
+    const lastInput = document.getElementById("lastName");
+    const schoolEmailInput = document.getElementById("schoolEmail");
+    const studentName = document.getElementById("studentName");
+    const progressText = document.getElementById("progressText");
+    const questionList = document.getElementById("questionList");
+    const submitBtn = document.getElementById("submitBtn");
+    const resultModal = document.getElementById("resultModal");
+    const scoreText = document.getElementById("scoreText");
+    const percentText = document.getElementById("percentText");
+    const finalName = document.getElementById("finalName");
+    const resultMessage = document.getElementById("resultMessage");
+    const tryAgainBtn = document.getElementById("tryAgainBtn");
+    const printBtn = document.getElementById("printBtn");
+    const printReport = document.getElementById("printReport");
+    const saveStatus = document.getElementById("saveStatus");
+    const teacherBtn = document.getElementById("teacherBtn");
+    const teacherModal = document.getElementById("teacherModal");
+    const teacherPasscode = document.getElementById("teacherPasscode");
+    const unlockTeacherBtn = document.getElementById("unlockTeacherBtn");
+    const teacherLogin = document.getElementById("teacherLogin");
+    const teacherDashboard = document.getElementById("teacherDashboard");
+    const refreshResultsBtn = document.getElementById("refreshResultsBtn");
+    const closeTeacherBtn = document.getElementById("closeTeacherBtn");
+    const teacherStatus = document.getElementById("teacherStatus");
+
+    function renderQuestions(){
+      questionList.innerHTML = "";
+
+      testQuestions.forEach((item, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card" + (item.graph ? " has-graph" : "");
+        card.id = `question-${qIndex + 1}`;
+
+        const graphHTML = item.graph ? graphSvg(item.graph) : "";
+
+        const choicesHTML = item.c.map((choice, cIndex) => {
+          const isMulti = item.multi === true;
+          const isChecked = isMulti
+            ? Array.isArray(answers[qIndex]) && answers[qIndex].includes(cIndex)
+            : answers[qIndex] === cIndex;
+          return `
+            <label class="choice ${isChecked ? "selected" : ""}">
+              <input type="${isMulti ? "checkbox" : "radio"}" name="q${qIndex}" value="${cIndex}" ${isChecked ? "checked" : ""}>
+              <span>${String.fromCharCode(65 + cIndex)}. ${choice}</span>
+            </label>
+          `;
+        }).join("");
+
+        const extraHTML = item.extraHTML ? `<div class="question-extra">${item.extraHTML}</div>` : "";
+
+        card.innerHTML = `
+          <div class="question-top">
+            <div class="q-number">Question ${qIndex + 1}</div>
+            <div class="q-topic">${item.topic}</div>
+          </div>
+          <div class="question-text">${item.q}</div>
+          ${extraHTML}
+          <div class="question-body">
+            ${graphHTML}
+            <div class="choices">${choicesHTML}</div>
+          </div>
+        `;
+
+        questionList.appendChild(card);
+      });
+
+      document.querySelectorAll(".choice input").forEach(input => {
+        input.addEventListener("change", function(){
+          const qIndex = Number(this.name.replace("q",""));
+          const value = Number(this.value);
+
+          if(testQuestions[qIndex].multi === true){
+            if(!Array.isArray(answers[qIndex])) answers[qIndex] = [];
+            if(this.checked){
+              if(!answers[qIndex].includes(value)) answers[qIndex].push(value);
+            }else{
+              answers[qIndex] = answers[qIndex].filter(v => v !== value);
+              if(answers[qIndex].length === 0) answers[qIndex] = null;
+            }
+          }else{
+            answers[qIndex] = value;
+          }
+
+          updateSelections();
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+
+      if(window.MathJax){
+        MathJax.typesetPromise();
+      }
+    }
+
+    function updateSelections(){
+      document.querySelectorAll(".question-card").forEach((card, qIndex) => {
+        const isMulti = testQuestions[qIndex].multi === true;
+        card.querySelectorAll(".choice").forEach((choice, cIndex) => {
+          const selected = isMulti
+            ? Array.isArray(answers[qIndex]) && answers[qIndex].includes(cIndex)
+            : answers[qIndex] === cIndex;
+          choice.classList.toggle("selected", selected);
+        });
+      });
+    }
+
+    function updateProgress(){
+      const answered = answers.filter(a => a !== null).length;
+      progressText.textContent = `${answered} of ${testQuestions.length} answered`;
+    }
+
+    function letterFromIndex(index){
+      return ["A","B","C","D"][index] || "";
+    }
+
+    function buildPrintReport(){
+      const today = new Date();
+      const dateText = today.toLocaleDateString();
+
+      const answerRows = answers.map((ans, i) => {
+        const shown = Array.isArray(ans) ? ans.map(letterFromIndex).join(", ") : letterFromIndex(ans);
+        return `<div class="print-answer">Question ${i + 1}: ${shown}</div>`;
+      }).join("");
+
+      printReport.innerHTML = `
+        <div class="print-sheet">
+          <div class="print-title">Direct and Inverse Variation</div>
+          <div class="print-subtitle">Practice Test Result Report</div>
+
+          <div class="print-info">
+            <div><strong>Student:</strong> ${firstName} ${lastName}</div>
+            <div><strong>Email:</strong> ${schoolEmail}</div>
+            <div><strong>Date:</strong> ${dateText}</div>
+            <div><strong>Attempt:</strong> ${currentAttempt} of ${maxAttempts}</div>
+            <div><strong>Score:</strong> ${latestScore} / ${testQuestions.length}</div>
+            <div><strong>Percentage:</strong> ${latestPercent}%</div>
+          </div>
+
+          <div class="print-score">Final Score: ${latestScore} / ${testQuestions.length}</div>
+
+          <h3>Student Selected Answers</h3>
+          <div class="print-answers">${answerRows}</div>
+        </div>
+      `;
+    }
+
+    function isCorrectAnswer(ans, correct){
+      if(Array.isArray(correct)){
+        if(!Array.isArray(ans)) return false;
+        const a = [...ans].sort((x,y) => x-y).join(",");
+        const c = [...correct].sort((x,y) => x-y).join(",");
+        return a === c;
+      }
+      return ans === correct;
+    }
+
+    async function showResults(){
+      latestScore = answers.reduce((total, ans, i) => total + (isCorrectAnswer(ans, testQuestions[i].a) ? 1 : 0), 0);
+      latestPercent = Math.round((latestScore / testQuestions.length) * 100);
+
+      finalName.textContent = `${firstName} ${lastName}`;
+      scoreText.textContent = `${latestScore} / ${testQuestions.length}`;
+      percentText.textContent = `${latestPercent}%`;
+      resultMessage.textContent = currentAttempt < maxAttempts ? `Results are shown only after completing the practice test. You may print this result report or try again. Attempts left: ${maxAttempts - currentAttempt}.` : "This was your third attempt. You may print this final result report for submission.";
+      tryAgainBtn.style.display = currentAttempt < maxAttempts ? "inline-block" : "none";
+      buildPrintReport();
+      resultModal.classList.add("show");
+
+      saveStatus.textContent = supabaseEnabled
+        ? "Saving result..."
+        : "Supabase is not connected yet. Add your Supabase URL and anon key in the script.";
+
+      const saveResult = await saveResultToSupabase();
+
+      if(saveResult.saved){
+        saveStatus.textContent = "Result saved to Supabase.";
+      }else if(supabaseEnabled){
+        saveStatus.textContent = saveResult.reason
+          ? `Result was not saved: ${saveResult.reason}`
+          : "Result was not saved. Check Supabase settings and table columns.";
+      }
+    }
+
+
+    teacherBtn.onclick = () => {
+      teacherModal.classList.add("show");
+      teacherPasscode.value = "";
+      teacherStatus.textContent = "";
+      teacherLogin.style.display = "grid";
+      teacherDashboard.style.display = "none";
+      setTimeout(() => teacherPasscode.focus(), 100);
+    };
+
+    unlockTeacherBtn.onclick = async () => {
+      if(teacherPasscode.value.trim() !== TEACHER_PASSCODE){
+        teacherStatus.textContent = "Incorrect passcode.";
+        return;
+      }
+
+      teacherLogin.style.display = "none";
+      teacherDashboard.style.display = "block";
+      await loadTeacherResults();
+    };
+
+    teacherPasscode.addEventListener("keydown", async (e) => {
+      if(e.key === "Enter"){
+        unlockTeacherBtn.click();
+      }
+    });
+
+    refreshResultsBtn.onclick = loadTeacherResults;
+
+    closeTeacherBtn.onclick = () => {
+      teacherModal.classList.remove("show");
+    };
+
+    teacherModal.addEventListener("click", (e) => {
+      if(e.target === teacherModal){
+        teacherModal.classList.remove("show");
+      }
+    });
+
+    startBtn.onclick = () => {
+      firstName = firstInput.value.trim().toUpperCase();
+      lastName = lastInput.value.trim().toUpperCase();
+      schoolEmail = schoolEmailInput.value.trim().toLowerCase();
+
+      if(!firstName || !lastName || !schoolEmail){
+        alert("Please enter your first name, last name, and email before starting.");
+        return;
+      }
+
+      if(!schoolEmail.includes("@") || !schoolEmail.includes(".")){
+        alert("Please enter a valid email address.");
+        return;
+      }
+
+      studentName.textContent = `Name: ${lastName}, ${firstName} | Email: ${schoolEmail} | Attempt ${currentAttempt} of ${maxAttempts}`;
+      coverScreen.classList.remove("active");
+      testScreen.classList.add("active");
+      renderQuestions();
+      window.scrollTo({top:0, behavior:"smooth"});
+    };
+
+    submitBtn.onclick = () => {
+      if(answers.includes(null)){
+        const firstUnanswered = answers.findIndex(a => a === null);
+        alert("Please answer all questions before submitting.");
+        document.getElementById(`question-${firstUnanswered + 1}`).scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+      showResults();
+    };
+
+    printBtn.onclick = () => {
+      buildPrintReport();
+      document.body.classList.add("printing-result");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-result"), 500);
+    };
+
+    tryAgainBtn.onclick = () => {
+      if(currentAttempt >= maxAttempts){
+        return;
+      }
+
+      currentAttempt++;
+      testQuestions = makeQuestionSet(currentAttempt);
+      answers = Array(testQuestions.length).fill(null);
+      studentName.textContent = `Name: ${lastName}, ${firstName} | Email: ${schoolEmail} | Attempt ${currentAttempt} of ${maxAttempts}`;
+      resultModal.classList.remove("show");
+      renderQuestions();
+      window.scrollTo({top:0, behavior:"smooth"});
+    };
+  </script>
+</body>
+</html>
